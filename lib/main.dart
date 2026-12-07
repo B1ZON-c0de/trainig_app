@@ -122,8 +122,7 @@ class _WorkoutPageState extends State<WorkoutPage> {
 
   @override
   Widget build(BuildContext context) => CupertinoPageScaffold(
-        child: SafeArea(
-            child: Column(children: [
+        child: Column(children: [
           Padding(
               padding: const EdgeInsets.fromLTRB(22, 16, 22, 14),
               child: Row(children: [
@@ -228,7 +227,7 @@ class _WorkoutPageState extends State<WorkoutPage> {
                               style: TextStyle(fontWeight: FontWeight.w600))
                         ]),
                   ))),
-        ])),
+        ]),
       );
 }
 
@@ -536,8 +535,7 @@ class _HistoryPageState extends State<HistoryPage> {
                 .whereType<num>()
                 .fold<int>(0, (a, b) => a + b.toInt())));
     return CupertinoPageScaffold(
-        child: SafeArea(
-            child: Column(children: [
+        child: Column(children: [
       const Padding(
           padding: EdgeInsets.fromLTRB(22, 18, 22, 14),
           child: Align(
@@ -588,7 +586,7 @@ class _HistoryPageState extends State<HistoryPage> {
                           color: muted, size: 16),
                     ]));
               })),
-    ])));
+    ]));
   }
 }
 
@@ -613,8 +611,7 @@ class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
   @override
   Widget build(BuildContext context) => CupertinoPageScaffold(
-          child: SafeArea(
-              child: ListView(padding: const EdgeInsets.all(20), children: [
+          child: ListView(padding: const EdgeInsets.all(20), children: [
         const Text('Настройки',
             style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800)),
         const SizedBox(height: 18),
@@ -694,5 +691,5 @@ class SettingsPage extends StatelessWidget {
         const SizedBox(height: 12),
         const Text('Версия MVP 0.1.0 · Cupertino UI · Flutter Web / PWA',
             style: TextStyle(color: muted, fontSize: 12)),
-      ])));
+      ]));
 }
