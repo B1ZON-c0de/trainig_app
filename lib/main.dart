@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
-import "package:flutter/material.dart";
+import "package:flutter/material.dart" show BottomNavigationBarItem;
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -53,8 +53,11 @@ class _RootPageState extends State<RootPage> {
   @override
   Widget build(BuildContext context) => CupertinoTabScaffold(
         tabBar: CupertinoTabBar(
+          height: 70,
+          backgroundColor: CupertinoColors.transparent,
+          iconSize: 32,
           activeColor: blue,
-          backgroundColor: const Color(0xF9FFFFFF),
+          border: null,
           items: const [
             BottomNavigationBarItem(
                 icon: Icon(CupertinoIcons.sportscourt), label: 'Тренировка'),
@@ -114,7 +117,7 @@ class _WorkoutPageState extends State<WorkoutPage> {
         child: SafeArea(
             child: Column(children: [
           Padding(
-              padding: const EdgeInsets.fromLTRB(22, 16, 22, 14),
+              padding: const EdgeInsets.fromLTRB(22, 26, 22, 14),
               child: Row(children: [
                 const Expanded(
                     child: Text('Тренировки',
@@ -177,14 +180,7 @@ class _WorkoutPageState extends State<WorkoutPage> {
                                         style: const TextStyle(
                                             color: muted, fontSize: 14)),
                                     const SizedBox(height: 12),
-                                    ClipRRect(
-                                        borderRadius: BorderRadius.circular(8),
-                                        child: LinearProgressIndicator(
-                                           value: pct,
-                                            minHeight: 7,
-                                            backgroundColor:
-                                                const Color(0xFFE5E8F0),
-                                            color: blue)),
+                                    CupertinoProgressBar(value: pct),
                                     const SizedBox(height: 7),
                                     Text(
                                         completed > 0
@@ -218,6 +214,34 @@ class _WorkoutPageState extends State<WorkoutPage> {
                         ]),
                   ))),
         ])),
+      );
+}
+
+class CupertinoProgressBar extends StatelessWidget {
+  final double value;
+  const CupertinoProgressBar({super.key, required this.value});
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: double.infinity,
+        height: 7,
+        child: LayoutBuilder(
+          builder: (context, constraints) => ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Stack(
+              children: [
+                Container(color: const Color(0xFFE5E8F0)),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Container(
+                    width: constraints.maxWidth * value.clamp(0.0, 1.0),
+                    color: blue,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       );
 }
 
