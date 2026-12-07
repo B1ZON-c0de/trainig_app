@@ -49,19 +49,30 @@ class RootPage extends StatefulWidget {
 }
 
 class _RootPageState extends State<RootPage> {
-  int tab = 0;
   @override
   Widget build(BuildContext context) => CupertinoTabScaffold(
         tabBar: CupertinoTabBar(
+          height: 70,
+          backgroundColor: CupertinoColors.transparent,
+          iconSize: 32,
           activeColor: blue,
-          backgroundColor: const Color(0xF9FFFFFF),
+          border: null,
           items: const [
             BottomNavigationBarItem(
-                icon: Icon(CupertinoIcons.sportscourt), label: 'Тренировка'),
+              icon: Icon(CupertinoIcons.sportscourt),
+              activeIcon: Icon(CupertinoIcons.sportscourt_fill),
+              label: 'Тренировка',
+            ),
             BottomNavigationBarItem(
-                icon: Icon(CupertinoIcons.clock), label: 'История'),
+              icon: Icon(CupertinoIcons.clock),
+              activeIcon: Icon(CupertinoIcons.clock_fill),
+              label: 'История',
+            ),
             BottomNavigationBarItem(
-                icon: Icon(CupertinoIcons.settings), label: 'Настройки'),
+              icon: Icon(CupertinoIcons.settings),
+              activeIcon: Icon(CupertinoIcons.settings),
+              label: 'Настройки',
+            ),
           ],
         ),
         tabBuilder: (context, index) => CupertinoTabView(
