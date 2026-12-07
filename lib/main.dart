@@ -53,11 +53,11 @@ class _RootPageState extends State<RootPage> {
   @override
   Widget build(BuildContext context) => CupertinoTabScaffold(
         tabBar: CupertinoTabBar(
-          height: 46,
-          iconSize: 23,
+          height: 70,
+          backgroundColor: CupertinoColors.transparent,
+          iconSize: 32,
           activeColor: blue,
-          inactiveColor: const Color(0xFF9299A8),
-          backgroundColor: const Color(0xF9FFFFFF),
+          border: null,
           items: const [
             BottomNavigationBarItem(
                 icon: Icon(CupertinoIcons.sportscourt), label: 'Тренировка'),
